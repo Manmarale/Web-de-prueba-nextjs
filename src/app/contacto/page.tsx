@@ -1,4 +1,5 @@
 "use client";
+import { Alert } from "@/components/ui/alert";
 import { FormEvent, ChangeEvent, useState } from "react";
 
 const channels = [
@@ -60,11 +61,21 @@ export default function ContactoPage() {
 
       if (!response.ok) {
         setStatusMessage(data.error ?? "No se pudo enviar el formulario.");
-        return;
+        return(
+          <Alert variant="destructive" className="mt-4">
+            Error: {data.error ?? "No se pudo enviar el formulario."}
+          </Alert>
+        );
       }
 
       setStatusMessage("Mensaje enviado correctamente. Gracias por contactarnos.");
       setFormData({ name: "", email: "", message: "" });
+      return(
+        <Alert variant="success" className="mt-4">
+          ¡Gracias por contactarnos! Hemos recibido tu mensaje y nos pondremos en
+          contacto contigo lo antes posible.
+        </Alert>
+      );
     } catch {
       setStatusMessage("Error de red al enviar el formulario.");
     } finally {
